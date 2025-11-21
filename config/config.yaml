@@ -1,0 +1,141 @@
+# Automation Configuration
+automation:
+  enabled: true
+  max_concurrent_tasks: 3
+  task_timeout: 300
+  
+# Account Settings
+account:
+  username: "${ACCOUNT_USERNAME}"
+  password: "${ACCOUNT_PASSWORD}"
+  api_key: "${ACCOUNT_API_KEY}"
+  
+# Target Colonies
+colonies:
+  - id: "colony_001"
+    name: "Alpha Colony"
+    priority: 1
+    auto_upgrade: true
+    auto_build: true
+    resource_targets:
+      energy: 10000
+      minerals: 5000
+      food: 3000
+      
+  - id: "colony_002"
+    name: "Beta Colony"
+    priority: 2
+    auto_upgrade: true
+    auto_build: false
+    resource_targets:
+      energy: 8000
+      minerals: 4000
+      food: 2500
+      
+  - id: "colony_003"
+    name: "Gamma Colony"
+    priority: 3
+    auto_upgrade: false
+    auto_build: true
+    resource_targets:
+      energy: 6000
+      minerals: 3000
+      food: 2000
+
+# Build Priorities
+build_priorities:
+  - type: "energy_generator"
+    priority: 1
+    max_level: 10
+    
+  - type: "mineral_extractor"
+    priority: 2
+    max_level: 8
+    
+  - type: "food_producer"
+    priority: 3
+    max_level: 6
+    
+  - type: "storage_facility"
+    priority: 4
+    max_level: 5
+    
+  - type: "defense_turret"
+    priority: 5
+    max_level: 7
+
+# Upgrade Priorities
+upgrade_priorities:
+  - type: "energy_generator"
+    min_level: 5
+    max_level: 10
+    resource_threshold: 5000
+    
+  - type: "mineral_extractor"
+    min_level: 3
+    max_level: 8
+    resource_threshold: 3000
+    
+  - type: "food_producer"
+    min_level: 2
+    max_level: 6
+    resource_threshold: 2000
+
+# Scheduler Configuration
+scheduler:
+  enabled: true
+  interval_seconds: 60
+  max_retries: 3
+  retry_delay: 5
+  
+  # Task schedules
+  tasks:
+    - name: "resource_refresh"
+      schedule: "*/5 * * * *"  # Every 5 minutes
+      enabled: true
+      
+    - name: "planner_decision"
+      schedule: "*/15 * * * *"  # Every 15 minutes
+      enabled: true
+      
+    - name: "dispatch_actions"
+      schedule: "*/2 * * * *"   # Every 2 minutes
+      enabled: true
+      
+    - name: "cleanup"
+      schedule: "0 0 * * *"      # Daily at midnight
+      enabled: true
+
+# Resource Management
+resource_management:
+  enabled: true
+  refresh_interval: 300  # 5 minutes
+  thresholds:
+    low: 20
+    medium: 50
+    high: 80
+    
+# Action Queue
+action_queue:
+  max_size: 100
+  retry_limit: 3
+  priority_levels: 5
+
+# Logging Configuration
+logging:
+  level: "INFO"
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+  file: "logs/automation.log"
+  max_size: "10MB"
+  backup_count: 5
+  
+# Metrics Configuration
+metrics:
+  enabled: true
+  collection_interval: 60
+  retention_days: 30
+  
+# Controls
+controls:
+  pause_resume_file: ".automation_control"
+  status_file: ".automation_status"
